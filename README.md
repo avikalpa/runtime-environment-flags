@@ -1,6 +1,9 @@
 # @avikalpa/environment
 
-Tiny runtime flags for JavaScript environments.
+Is this code running in Node, a browser page or a worker? Every library ends up answering that,
+usually by sniffing `window` and getting web workers or bundler shims wrong. This package answers it
+once, with no dependencies and nothing to configure, by checking the globals each runtime actually
+provides:
 
 - `isNode`: `true` in Node.js.
 - `isBrowser`: `true` in browser main thread.
@@ -14,6 +17,16 @@ npm i @avikalpa/environment
 ```
 
 ## Usage
+
+```js
+import { isBrowser, isNode, runtime } from '@avikalpa/environment';
+
+if (isBrowser) {
+  // browser-only code
+}
+```
+
+CommonJS works too:
 
 ```js
 const Environment = require('@avikalpa/environment');
@@ -44,18 +57,7 @@ console.log(Environment.runtime);
 bun test
 ```
 
-## Changelog
-
-See [`CHANGELOG.md`](./CHANGELOG.md).
-
-## Contributing
-
-See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
-
-## Security
-
-See [`SECURITY.md`](./SECURITY.md).
-
 ## License
 
-MIT - see [`LICENSE`](./LICENSE).
+MIT; see [`LICENSE`](./LICENSE). Also: [`CHANGELOG.md`](./CHANGELOG.md),
+[`CONTRIBUTING.md`](./CONTRIBUTING.md), [`SECURITY.md`](./SECURITY.md).
